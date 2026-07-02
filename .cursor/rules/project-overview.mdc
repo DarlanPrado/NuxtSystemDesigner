@@ -1,0 +1,44 @@
+---
+description: Visão geral do Nuxt System Designer — stack, estrutura e fluxo de trabalho
+alwaysApply: true
+---
+
+# Nuxt System Designer
+
+Modelo (template) de **design system** para aplicações Nuxt. Cada decisão de arquitetura deve ser compreensível por quem for usar ou estender o modelo.
+
+## Stack
+
+- **Nuxt 4** + **Vue 3** (Composition API, `<script setup>`)
+- **Nuxt UI 4** — componentes, layout (`UApp`, `UHeader`, `UMain`, `UFooter`) e tokens de tema
+- **Tailwind CSS 4** — via `@import "tailwindcss"` e `@nuxt/ui` em `app/assets/css/main.css`
+- **TypeScript** — typecheck com `vue-tsc`
+- **pnpm** — gerenciador de pacotes (`packageManager: pnpm@11.9.0`)
+
+## Estrutura
+
+```
+app/
+  app.vue          # Shell da aplicação (header, main, footer)
+  app.config.ts    # Tokens de UI (cores primary/neutral)
+  assets/css/      # Tema Tailwind (@theme) e imports globais
+  components/      # Auto-importados pelo Nuxt
+  pages/           # Rotas file-based
+nuxt.config.ts     # Módulos, CSS, routeRules, ESLint stylistic
+```
+
+## Branches
+
+- `master` — estável, espelha releases
+- `development` — trabalho ativo; criar features a partir daqui
+
+## Comandos
+
+```bash
+pnpm dev        # desenvolvimento
+pnpm build      # build de produção
+pnpm lint       # ESLint
+pnpm typecheck  # verificação de tipos
+```
+
+CI (`.github/workflows/ci.yml`) executa `lint` e `typecheck` em cada push.

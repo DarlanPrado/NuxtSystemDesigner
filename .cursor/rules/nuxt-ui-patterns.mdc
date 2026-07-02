@@ -1,0 +1,49 @@
+---
+description: Padrões Nuxt UI e Vue para componentes, páginas e configuração
+globs: app/**/*.{vue,ts},nuxt.config.ts
+alwaysApply: false
+---
+
+# Padrões Nuxt UI
+
+## Componentes
+
+- Preferir componentes **Nuxt UI** (`UButton`, `UPageHero`, `UDropdownMenu`, etc.) antes de criar do zero
+- Componentes em `app/components/` são auto-importados — não importar manualmente
+- Páginas em `app/pages/` usam layout definido em `app.vue` via `<NuxtPage />`
+
+## Tema e design tokens
+
+- **Cores semânticas** em `app/app.config.ts`:
+
+```typescript
+export default defineAppConfig({
+  ui: { colors: { primary: 'green', neutral: 'slate' } }
+})
+```
+
+- **Tokens Tailwind** em `app/assets/css/main.css` dentro de `@theme static` (fontes, paleta customizada)
+- Usar `var(--ui-primary)` em SVGs/componentes que precisam da cor primária do tema
+
+## SEO e meta
+
+- Configurar `useHead` e `useSeoMeta` no `app.vue` (ou por página quando necessário)
+- Ícones via Iconify: `i-lucide-*`, `i-simple-icons-*` (pacotes já instalados)
+
+## Estilo de código (ESLint)
+
+Configurado em `nuxt.config.ts`:
+
+- `commaDangle: 'never'`
+- `braceStyle: '1tbs'`
+- Indentação: 2 espaços (`.editorconfig`)
+
+## Exemplo de página
+
+```vue
+<template>
+  <UPageSection title="Título" :features="[{ icon: 'i-lucide-rocket', title: '...', description: '...' }]" />
+</template>
+```
+
+Não adicionar `<script setup>` vazio; incluir lógica apenas quando a página precisar.

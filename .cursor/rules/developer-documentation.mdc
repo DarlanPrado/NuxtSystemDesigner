@@ -1,0 +1,45 @@
+---
+description: Política e formato de documentação para desenvolvedores do modelo
+alwaysApply: true
+---
+
+# Documentação para Desenvolvedores
+
+Este projeto é um **modelo reutilizável**. A documentação deve ensinar *o que* foi feito e *por que*, para que quem clonar o repositório entenda as decisões sem adivinhar.
+
+## Regra principal: não atualizar docs sem pedido
+
+- **Não** criar, editar ou expandir `README.md`, arquivos em `docs/` ou documentação similar de forma proativa
+- **Não** adicionar comentários extensos em código só para documentar
+- Atualizar documentação **somente quando o usuário pedir explicitamente** (ex.: "documenta isso", "atualiza o README")
+
+## Quando documentação for solicitada
+
+Seguir este formato em cada tópico documentado:
+
+| Seção | Conteúdo |
+|-------|----------|
+| **O que** | O que o arquivo/módulo faz |
+| **Por que** | Motivo da escolha (ex.: Nuxt UI para consistência, prerender na home para performance) |
+| **Como estender** | Passos para o desenvolvedor adaptar sem quebrar o modelo |
+
+### Onde documentar
+
+| Escopo | Local |
+|--------|-------|
+| Projeto geral, setup, arquitetura | `README.md` |
+| Decisão pontual e não óbvia | Comentário curto no código |
+| Design system (tokens, componentes) | `docs/design-system.md` *(criar apenas se pedido)* |
+
+## Comentários em código
+
+- Código deve ser autoexplicativo na maior parte dos casos
+- Comentar apenas lógica de negócio não óbvia ou trade-offs técnicos relevantes para o modelo
+- Evitar comentários que repetem o que o código já diz
+
+## Exemplo de comentário válido
+
+```typescript
+// Prerender da home: landing estática, sem dados dinâmicos — melhora TTFB em deploy edge
+routeRules: { '/': { prerender: true } }
+```

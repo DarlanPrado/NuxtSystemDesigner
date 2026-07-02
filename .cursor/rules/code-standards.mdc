@@ -1,0 +1,40 @@
+---
+description: Padrões de código, escopo de mudanças e qualidade
+globs: **/*.{vue,ts,mjs}
+alwaysApply: false
+---
+
+# Padrões de Código
+
+## Princípios
+
+1. **Escopo mínimo** — alterar só o necessário; não refatorar código não relacionado
+2. **Convenções existentes** — ler arquivos vizinhos antes de escrever; combinar com o estilo do projeto
+3. **Sem over-engineering** — não criar abstrações para casos únicos ou improváveis
+
+## TypeScript e Vue
+
+- Usar `<script setup>` sem `lang="ts"` quando o arquivo não precisa de tipos explícitos (padrão atual)
+- Adicionar `lang="ts"` quando houver props tipadas, emits ou lógica que se beneficie de tipos
+- Composables Nuxt (`useHead`, `useSeoMeta`, `defineAppConfig`) são auto-importados
+
+## Qualidade antes de finalizar
+
+```bash
+pnpm lint
+pnpm typecheck
+```
+
+Corrigir erros introduzidos pela mudança. O CI bloqueia push com falhas.
+
+## Commits e branches
+
+- Trabalho ativo na branch `development`
+- Commits e push ao remoto **somente quando o usuário pedir**
+- Mensagens de commit em português, focadas no *porquê*
+
+## Dependências
+
+- Adicionar pacotes com `pnpm add` / `pnpm add -D`
+- Preferir dependências já alinhadas ao ecossistema Nuxt UI (Iconify, Tailwind 4)
+- Não commitar `.env` — variáveis locais ficam em `.env` (já no `.gitignore`)
