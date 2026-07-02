@@ -8,19 +8,27 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "test": "vitest"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.114",
     "@iconify-json/simple-icons": "^1.2.87",
     "@nuxt/ui": "^4.9.0",
+    "@peterbud/nuxt-query": "^1.8.0",
+    "@tanstack/vue-query": "^5.101.2",
     "nuxt": "^4.4.8",
+    "nuxt-api-party": "^3.4.2",
     "tailwindcss": "^4.3.1"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.16.0",
+    "@nuxt/test-utils": "^4.0.3",
+    "@vue/test-utils": "^2.4.11",
     "eslint": "^10.6.0",
+    "happy-dom": "^20.10.6",
     "typescript": "^6.0.3",
+    "vitest": "^4.1.9",
     "vue-tsc": "^3.3.5"
   },
   "packageManager": "pnpm@11.9.0"
